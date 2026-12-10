@@ -312,6 +312,8 @@ body[data-theme=dawn] #galaxy{background:#0d1b3d}
 .themes i{width:100%;height:30px;border-radius:8px;display:block}
 .themes button[aria-pressed=true]{border-color:var(--cyan);background:rgba(0,229,255,.08)}
 @media(prefers-reduced-motion:reduce){.sh,.pb{animation:none}}
+@media(pointer:coarse){*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}#gcap input,#gq{background:rgba(12,8,30,.94)}#gcard{background:rgba(12,8,30,.97)}#sheet,#pal{background:rgba(3,1,10,.82)}}
+#toast{cursor:pointer;touch-action:pan-y}
 @media(max-width:700px){.themes{grid-template-columns:1fr}#fpill{top:auto;bottom:16px;right:50%;transform:translateX(50%)}}
 </style>
 <script type="application/json" id="claude-artifacts-manifest">{"permissions":["shortcuts"]}</script>
@@ -321,7 +323,7 @@ body[data-theme=dawn] #galaxy{background:#0d1b3d}
 <canvas id="gcv" aria-label="3D galaxy: each planet is a note orbiting the star of its type. Drag to orbit, scroll or pinch to zoom, click a planet to inspect it." role="img"></canvas>
 <div id="glabels"></div>
 <div id="gtop" class="g-ui">
-<div id="gbrand"><h1 class="orb">Second brain</h1><div id="gstats"><div><b id="gsn">0</b>notes</div><div><b id="gse">0</b>links</div><div><b id="gst">0</b>tags</div><div><b id="gsd">0</b>open tasks</div></div><div id="gtools"><button type="button" id="gpal" aria-label="Search notes and commands (Ctrl K)">Search <span style="opacity:.6;font-size:12px">⌘K</span></button><button type="button" id="gdue" hidden>Due</button><button type="button" id="gai" class="nc">Ask Claude</button><button type="button" id="gtour" aria-pressed="false">Tour</button><button type="button" id="gsnd" aria-pressed="false">Sound</button><button type="button" id="gfiles">Import · export</button></div><div id="gtags" class="chips" aria-label="Tag constellations"></div></div>
+<div id="gbrand"><h1 class="orb">Second brain</h1><div id="gstats"><div><b id="gsn">0</b>notes</div><div><b id="gse">0</b>links</div><div><b id="gst">0</b>tags</div><div><b id="gsd">0</b>open tasks</div></div><div id="gtools"><button type="button" id="gpal" aria-label="Search notes and commands (Ctrl K)">Search <span style="opacity:.6;font-size:12px">⌘K</span></button><button type="button" id="gdue" hidden>Due</button><button type="button" id="gai" class="nc">Ask Claude</button><button type="button" id="gtour" aria-pressed="false">Tour</button><button type="button" id="gsnd" aria-pressed="false">Sound</button><button type="button" id="gfiles">Import · export</button><button type="button" id="gset" aria-label="Settings" title="Settings"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"/></svg></button></div><div id="gtags" class="chips" aria-label="Tag constellations"></div></div>
 <div id="gact"><input id="gq" type="search" placeholder="Find a planet" aria-label="Find a note in the galaxy"><button type="button" id="gnotes">Open notes</button><form id="gcap"><input id="gcapin" placeholder="Launch a new thought…" aria-label="Capture a thought into the galaxy" autocomplete="off"><button type="button" class="mic" data-mic="gcapin" aria-label="Dictate a thought" aria-pressed="false" hidden><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5"/><path d="M3 7.5a5 5 0 0 0 10 0M8 12.5V15"/></svg></button><button class="pri">Launch</button></form></div>
 </div>
 <div id="gsys" class="g-ui" aria-label="Star systems"></div>
@@ -614,7 +616,7 @@ function keep(n){if(n.ex){delete n.ex;const old=n.id;n.id=uid();notes.delete(old
 function touch(fn,keepEd){const n=notes.get(cur);if(!n)return;const old=n.id;keep(n);snap(n);fn(n);n.updated=Date.now();if(old!==n.id)write(n);else queue(n.id);setStatus(mode==="db"?"Saving…":"Saved in this browser");render(keepEd)}
 function create(title,body="",type="inbox"){const n={id:uid(),title:title||"Untitled",body,type,pinned:false,created:Date.now(),updated:Date.now()};notes.set(n.id,n);write(n);cur=n.id;if(filt.type!=="all"&&filt.type!==type)filt.type="all";render();return n}
 function view(v){document.body.dataset.v=v;document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===v));kick()}
-function toast(msg,undo,act){$("#tmsg").textContent=msg;$("#undo").style.display=undo?"":"none";$("#tact").style.display=act?"":"none";if(act){$("#tact").textContent=act[0];$("#tact").onclick=()=>{$("#toast").style.display="none";act[1]()}}$("#toast").style.display="flex";clearTimeout(toast.t);toast.t=setTimeout(()=>$("#toast").style.display="none",6000)}
+function toast(msg,undo,act,imp){const lvl=(()=>{try{return JSON.parse(localStorage.getItem("sb-toasts"))||"all"}catch(e){return"all"}})(),important=imp||undo||/^Reminder|couldn|failed|not saved|blocking|isn.t (available|supported)/i.test(msg);if(lvl==="off"||(lvl==="important"&&!important))return;$("#tmsg").textContent=msg;$("#undo").style.display=undo?"":"none";$("#tact").style.display=act?"":"none";if(act){$("#tact").textContent=act[0];$("#tact").onclick=()=>{$("#toast").style.display="none";act[1]()}}$("#toast").style.display="flex";clearTimeout(toast.t);toast.t=setTimeout(()=>$("#toast").style.display="none",undo||act?5000:2600)}
 
 $("#cap").addEventListener("submit",e=>{e.preventDefault();const v=$("#capin").value.trim();if(!v)return;const[first,...rest]=v.split(/(?<=[.!?])\s+/);create(first.slice(0,80),rest.join(" ")||(first.length>80?v:""));$("#capin").value="";toast("Captured to Inbox")});
 $("#today").onclick=()=>{const t=today(),n=byTitle(t);n?open(n.id):create(t,"## Schedule\n- 09:00 \n\n## Notes\n\n## Done today\n","inbox")};
@@ -667,18 +669,19 @@ document.querySelectorAll("#ask [data-p]").forEach(b=>b.onclick=()=>{$("#askq").
 const HOOK={chime(){},flare(){},moon(){},tour(){},bh(){},trash(){return 0}};
 /* galaxy home */
 const GX=(()=>{
- const off={ok:false,theme(){},focus(){},guide(){},sync(){},start(){},stop(){},select(){},highlight(){},suggest(){},constellation(){},setTime(){},tour(){},dist(){return 27}};
+ const off={ok:false,quality(){},qualityNow(){return"off"},theme(){},focus(){},guide(){},sync(){},start(){},stop(){},select(){},highlight(){},suggest(){},constellation(){},setTime(){},tour(){},dist(){return 27}};
  const T=window.THREE;if(!T)return off;
  const cv=$("#gcv");let R;
- try{R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:"high-performance"})}catch(e){return off}
- R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
+ const PHONE=matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<820;let Q0=localStorage.getItem("sb-quality");try{Q0=JSON.parse(Q0)}catch(e){Q0=null}Q0=Q0||"auto";
+ try{R=new T.WebGLRenderer({canvas:cv,antialias:!PHONE,powerPreference:"high-performance"})}catch(e){return off}
+ R.setPixelRatio(Math.min(devicePixelRatio||1,PHONE?1.5:2));R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
  const S=new T.Scene();S.background=new T.Color(0x03010a);S.fog=new T.FogExp2(0x03010a,.011);
  const cam=new T.PerspectiveCamera(55,1,.1,600);
  let sd=21;const rn=()=>(sd=sd*16807%2147483647)/2147483647,gs=()=>rn()+rn()+rn()-1.5;
  const glowTex=(()=>{const c=document.createElement("canvas");c.width=c.height=128;const x=c.getContext("2d"),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.18,"rgba(255,255,255,.7)");g.addColorStop(.45,"rgba(255,255,255,.16)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,128,128);return new T.CanvasTexture(c)})();
  const spr=(col,s,op=1)=>{const m=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:new T.Color(col),blending:T.AdditiveBlending,transparent:true,depthWrite:false,opacity:op,toneMapped:false}));m.scale.set(s,s,1);return m};
  const pts=(n,f,size,fog=true)=>{const p=new Float32Array(n*3),c=new Float32Array(n*3),col=new T.Color();for(let i=0;i<n;i++){const[x,y,z,h,b]=f(i);p[i*3]=x;p[i*3+1]=y;p[i*3+2]=z;col.set(h);c[i*3]=col.r*b;c[i*3+1]=col.g*b;c[i*3+2]=col.b*b}const g=new T.BufferGeometry();g.setAttribute("position",new T.BufferAttribute(p,3));g.setAttribute("color",new T.BufferAttribute(c,3));return new T.Points(g,new T.PointsMaterial({size,map:glowTex,vertexColors:true,transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog,toneMapped:false}))};
- S.add(pts(3200,()=>{const u=rn()*2-1,th=rn()*6.2832,r=120+rn()*160,q=Math.sqrt(1-u*u),z=rn();return[r*q*Math.cos(th),r*u,r*q*Math.sin(th),z>.93?"#00e5ff":z>.86?"#ff2bd6":z>.82?"#ffc24b":"#ffffff",.35+rn()*.65]},2.2,false));
+ const bgStars=pts(3200,()=>{const u=rn()*2-1,th=rn()*6.2832,r=120+rn()*160,q=Math.sqrt(1-u*u),z=rn();return[r*q*Math.cos(th),r*u,r*q*Math.sin(th),z>.93?"#00e5ff":z>.86?"#ff2bd6":z>.82?"#ffc24b":"#ffffff",.35+rn()*.65]},2.2,false);S.add(bgStars);
  const cA=new T.Color("#ffd0f4"),cB=new T.Color("#8b5cff"),cC=new T.Color("#00e5ff"),tmp=new T.Color();
  const disk=pts(14000,i=>{const arm=i%3,r=Math.pow(rn(),.75)*17+.4,a=arm/3*6.2832+r*.38+gs()*.35,sp=.25+r*.05,t=r/17;tmp.copy(t<.45?cA:cB).lerp(t<.45?cB:cC,t<.45?t/.45:(t-.45)/.55);return[Math.cos(a)*r+gs()*sp,gs()*.35*(1.3-t),Math.sin(a)*r+gs()*sp,"#"+tmp.getHexString(),.25+rn()*.5]},.2);
  S.add(disk);
@@ -774,10 +777,18 @@ const GX=(()=>{
 <div class="row"><button type="button" class="pri" data-first>Write my first note</button><button type="button" data-close>Close</button></div>`;el.className="g-ui on guide";el.scrollTop=0}
  function select(id){guideOn=false;sel=id;if(id)focusSys=-1;else focusSys=-1;if(id){gd.d=4.6;gd.ph=1.15}else{goal.set(0,0,0);gd.d=27;gd.ph=1.08}card()}
  function sysFocus(i){sel=null;focusSys=i;goal.copy(SYS[i].pos);gd.d=10;gd.ph=1;card()}
+ const qual={level:"high",cap:0,lr:0,acc:0,n:0,dropped:0};
+ function setQuality(k){const L=k==="auto"?(PHONE?"medium":"high"):k;qual.level=L;qual.mode=k;qual.acc=qual.n=0;qual.dropped=0;
+  const dpr=devicePixelRatio||1;R.setPixelRatio(L==="high"?Math.min(dpr,2):L==="medium"?Math.min(dpr,1.5):1);
+  disk.geometry.setDrawRange(0,L==="high"?14000:L==="medium"?8000:4500);bgStars.geometry.setDrawRange(0,L==="saver"?1400:3200);
+  neb.visible=L!=="saver";qual.cap=L==="saver"?31:0;cam._off=-1}
+ function perf(dt){if(qual.mode!=="auto"||qual.level==="saver")return;qual.acc+=dt;qual.n++;if(qual.n<90)return;const avg=qual.acc/qual.n;qual.acc=qual.n=0;
+  if(avg>.026){const nx=qual.level==="high"?"medium":"saver";qual.level=nx;const keep=qual.mode;setQuality(nx);qual.mode=keep}}
  function frame(now){
   raf=running?requestAnimationFrame(frame):0;const dt=Math.min(.05,(now-(last||now))/1000);last=now;tt+=dt;
   const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
   if(cv.width!==Math.round(w*R.getPixelRatio())||cv.height!==Math.round(h*R.getPixelRatio())){R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();cam._off=-1}
+  if(qual.cap&&now-qual.lr<qual.cap){return}qual.lr=now;perf(dt);
   const mv=reduce?0:1;disk.rotation.y+=dt*.018*mv;neb.rotation.y+=dt*.008*mv;rings[0].rotation.z+=dt*.25*mv;rings[1].rotation.z-=dt*.15*mv;
   for(const s of SYS){const k=1+Math.sin(tt*2+s.pos.x)*.08*mv;s.a1.scale.set(3.2*k,3.2*k,1)}
   for(const[id,p]of PL){const vis=!tm||p.created<=tm;p.vis=vis;if(!p.rr)p.rr=p.r;
@@ -811,11 +822,11 @@ const GX=(()=>{
   const k=1-Math.exp(-dt*2.6);tgt.lerp(goal,k);cs.d+=(gd.d-cs.d)*k;if(!drag)cs.ph+=(gd.ph-cs.ph)*k*.5;if(!drag&&!sel)cs.th+=dt*.035*mv;
   const ad=cs.d*(w<h?Math.pow(h/w,.9):1),off=w<700?(sel?h*.2:-h*.06):0;if(off!==cam._off){cam._off=off;off?cam.setViewOffset(w,h,0,off,w,h):cam.clearViewOffset()}
   cam.position.set(tgt.x+ad*Math.sin(cs.ph)*Math.sin(cs.th),tgt.y+ad*Math.cos(cs.ph),tgt.z+ad*Math.sin(cs.ph)*Math.cos(cs.th));cam.lookAt(tgt);
-  const place=(el,pos,dx,dy)=>{V.copy(pos).project(cam);if(V.z>1||Math.abs(V.x)>1.2||Math.abs(V.y)>1.2){el.style.display="none";return null}el.style.display="flex";const x=(V.x+1)/2*w,y=(1-V.y)/2*h;el.style.transform=`translate(${(x+dx).toFixed(1)}px,${(y+dy).toFixed(1)}px)`;return[x,y]};
-  SYS.forEach(s=>{Q.copy(s.pos);Q.y-=.9;place(s.el,Q,-s.el.offsetWidth/2,4)});
+  const place=(el,pos,dx,dy)=>{V.copy(pos).project(cam);if(V.z>1||Math.abs(V.x)>1.2||Math.abs(V.y)>1.2){el.style.display="none";return null}if(el.style.display!=="flex")el.style.display="flex";const x=(V.x+1)/2*w,y=(1-V.y)/2*h;el.style.transform=dx===null?`translate(${x.toFixed(1)}px,${(y+dy).toFixed(1)}px) translateX(-50%)`:`translate(${(x+dx).toFixed(1)}px,${(y+dy).toFixed(1)}px)`;return[x,y]};
+  SYS.forEach(s=>{Q.copy(s.pos);Q.y-=.9;place(s.el,Q,null,4)});
   const nbs=new Set();if(sel)for(const L of LK){if(L.a===sel)nbs.add(L.b);if(L.b===sel)nbs.add(L.a)}
-  scr=[];{const rb=place(bhEl,Q.copy(BHP).setY(BHP.y-1.3),-bhEl.offsetWidth/2,4);if(rb){V.copy(BHP).project(cam);scr.push(["bh",(V.x+1)/2*w,(1-V.y)/2*h])}}
-  {Q.set(0,0,0);const r0=place(coreEl,Q,-coreEl.offsetWidth/2,26);if(r0)scr.push(["core",r0[0],r0[1]]);coreEl.style.display=r0&&!sel&&!guideOn?"flex":"none";coreEl.classList.toggle("on",hov==="core")}
+  scr=[];{const rb=place(bhEl,Q.copy(BHP).setY(BHP.y-1.3),null,4);if(rb){V.copy(BHP).project(cam);scr.push(["bh",(V.x+1)/2*w,(1-V.y)/2*h])}}
+  {Q.set(0,0,0);const r0=place(coreEl,Q,null,26);if(r0)scr.push(["core",r0[0],r0[1]]);coreEl.style.display=r0&&!sel&&!guideOn?"flex":"none";coreEl.classList.toggle("on",hov==="core")}
   for(const[id,p]of PL){const near=cam.position.distanceTo(p.m.position)<8,show=p.tv>.5&&(id===sel||id===hov||nbs.has(id)||(near&&!sel)||(!sel&&focusSys===p.sys)||(match&&match.has(id)));
    p.moons.forEach((mo,i)=>{if(p.tv>.5&&(id===sel||near)){const r2=place(mo.el,mo.mesh.position,8,-8);if(r2)scr.push(["moon:"+id+":"+i,r2[0],r2[1]])}else mo.el.style.display="none"});
    V.copy(p.m.position).project(cam);if(V.z<1&&p.tv>.5)scr.push([id,(V.x+1)/2*w,(1-V.y)/2*h]);
@@ -847,7 +858,8 @@ const GX=(()=>{
   const ids=[...notes.values()].filter(n=>tagsOf(n.body).includes(tag)).sort((a,b)=>a.created-b.created).map(n=>n.id).filter(id=>PL.has(id));if(!ids.length){match=null;return}
   cons=ids;const g=new T.BufferGeometry();g.setAttribute("position",new T.BufferAttribute(new Float32Array(ids.length*3),3));consLine=new T.Line(g,new T.LineBasicMaterial({color:0xffc24b,transparent:true,opacity:.8,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false}));S.add(consLine);match=new Set(ids)}
  function suggest(pairs){for(const g2 of sugg){S.remove(g2.line);g2.line.geometry.dispose()}sugg=(pairs||[]).filter(([a,b])=>PL.has(a)&&PL.has(b)).map(([a,b])=>{const g=new T.BufferGeometry();g.setAttribute("position",new T.BufferAttribute(new Float32Array(75),3));const line=new T.Line(g,new T.LineDashedMaterial({color:0x7df2ff,dashSize:.16,gapSize:.12,transparent:true,opacity:.95,toneMapped:false}));S.add(line);return{a,b,line}});match=sugg.length?new Set(sugg.flatMap(g2=>[g2.a,g2.b])):null}
- return{ok:true,theme,focus(id){select(null);match=id?new Set([id]):null},sync,select,guide,tour,constellation,suggest,highlight(ids){match=ids&&ids.size?ids:null},setTime(t){tm=t},dist(){return cs.d},start(){running=true;last=0;if(!raf)raf=requestAnimationFrame(frame)},stop(){running=false}};
+ setQuality(Q0);
+ return{ok:true,quality(k){localStorage.setItem("sb-quality",JSON.stringify(k));setQuality(k)},qualityNow(){return qual.level},theme,focus(id){select(null);match=id?new Set([id]):null},sync,select,guide,tour,constellation,suggest,highlight(ids){match=ids&&ids.size?ids:null},setTime(t){tm=t},dist(){return cs.d},start(){running=true;last=0;if(!raf)raf=requestAnimationFrame(frame)},stop(){running=false}};
 })();
 function page(p){if(p==="galaxy"&&!GX.ok){$("#gfail").style.display="block"}document.body.dataset.page=p;if(p==="galaxy")GX.start();else{GX.stop();kick()}if(location.hash.slice(1)!==p)history.replaceState(null,"","#"+p)}
 $("#gnotes").onclick=()=>page("notes");$("#gfailb").onclick=()=>page("notes");$("#gohome").onclick=()=>page("galaxy");
@@ -1226,7 +1238,7 @@ const CMDS=()=>[["New note","create",()=>{page("notes");view("note");$("#new").c
  ["Today's note","daily journal",()=>openDay(today())],["Journal calendar and streak","journal streak",journalSheet],["Reminders and due tasks","reminders due",remindersSheet],
  ["Go to galaxy","galaxy home",()=>{focusOff();page("galaxy")}],["Go to notes","notes list",()=>{focusOff();page("notes")}],["How it works","help guide core",()=>{page("galaxy");GX.guide()}],["Take the tour","tour fly",()=>{page("galaxy");GX.tour(true)}],
  ["Focus mode","focus timer pomodoro",focusOn],["Version history of this note","history versions undo",historySheet],["Share this note as a picture","share image picture",shareSheet],
- ["Black hole: deleted notes","trash deleted restore black hole",trashSheet],["Achievements","badges achievements",achSheet],["Theme…","theme look colors",themeSheet],...Object.entries(THEMES).map(([k,[l]])=>[`Theme: ${l}`,"theme",()=>setTheme(k)]),
+ ["Black hole: deleted notes","trash deleted restore black hole",trashSheet],["Achievements","badges achievements",achSheet],["Settings","settings preferences popups notifications quality battery performance",settingsSheet],["Theme…","theme look colors",themeSheet],...Object.entries(THEMES).map(([k,[l]])=>[`Theme: ${l}`,"theme",()=>setTheme(k)]),
  ["Export all notes (.zip)","export backup download",()=>{openAI("files");setTimeout(()=>$("#exz").click(),50)}],["Restore from a backup","restore import backup zip",()=>$("#rin").click()],["Import files","import upload",()=>openAI("files")],
  ...(WEB?[["Sync across devices","sync account devices",syncSheet]]:[["Ask Claude","ask claude ai",()=>openAI("ask")]]),["Sound on or off","sound audio music",()=>$("#gsnd").click()]];
 let palSel=0,palItems=[];
@@ -1295,6 +1307,21 @@ if(WEB){[["manifest","manifest.webmanifest"],["apple-touch-icon","apple-touch-ic
  const m=document.createElement("meta");m.name="apple-mobile-web-app-capable";m.content="yes";document.head.append(m);
  if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{});
  syncInit()}
+
+/* settings: pop-ups, galaxy quality */
+const getPref=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const seg=(name,opts,val)=>`<div class="chips" role="radiogroup" aria-label="${name}">${opts.map(([v,l])=>`<button type="button" class="chip" role="radio" data-${name}="${v}" aria-pressed="${v===val}" aria-checked="${v===val}">${l}</button>`).join("")}</div>`;
+function settingsSheet(){const t=getPref("sb-toasts","all"),q=getPref("sb-quality","auto"),lv={high:"High",medium:"Balanced",saver:"Battery saver",off:"off"}[GX.qualityNow()]||"";
+ sheet("Settings",`<h3>Pop-up messages</h3>${seg("toasts",[["all","All"],["important","Important only"],["off","Off"]],t)}<p class="k">Important only keeps reminders, errors and the Undo after deleting. Tap any pop-up to close it.</p>
+ <h3>Galaxy quality</h3>${seg("quality",[["auto","Auto"],["high","High"],["medium","Balanced"],["saver","Battery saver"]],q)}<p class="k">${q==="auto"?`Auto picks for your device and steps down if it stutters. Right now: ${lv}.`:"Battery saver uses fewer stars and runs at 30 frames a second."}</p>
+ <h3>Look and sound</h3><div class="row"><button type="button" id="setth">Theme…</button><button type="button" id="setsnd">${SND.on?"Turn sound off":"Turn sound on"}</button></div>`);
+ $("#shb").onclick=e=>{const a=e.target.closest("[data-toasts]"),b=e.target.closest("[data-quality]");
+  if(a){localStorage.setItem("sb-toasts",JSON.stringify(a.dataset.toasts));settingsSheet()}
+  else if(b){GX.quality(b.dataset.quality);settingsSheet()}
+  else if(e.target.id==="setth")themeSheet();else if(e.target.id==="setsnd"){$("#gsnd").click();settingsSheet()}}}
+$("#gset").onclick=settingsSheet;
+{const t=$("#toast");let y0=null;t.addEventListener("click",e=>{if(!e.target.closest("button"))t.style.display="none"});
+ t.addEventListener("pointerdown",e=>{y0=e.clientY});t.addEventListener("pointerup",e=>{if(y0!==null&&e.clientY-y0>25)t.style.display="none";y0=null})}
 
 /* boot extras */
 setTheme(ls.get("sb-theme")||"space");setInterval(checkDue,60000);setTimeout(()=>{checkDue();checkAch()},1500);
