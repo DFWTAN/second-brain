@@ -183,6 +183,15 @@ body[data-page=notes] #galaxy{display:none}
 #gcard .chips button{font-size:13px;min-height:32px}
 #gcard .row{display:flex;gap:8px;margin-top:4px}
 #gcard .row .pri{flex:1}
+#gcard{max-height:calc(100dvh - 160px);overflow-y:auto;overscroll-behavior:contain}
+#gcard h3{margin:4px 0 -2px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+#gcard ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:14px;color:#d6d2f3}
+#gcard .gsys li{display:grid;grid-template-columns:auto 84px 1fr;gap:8px;align-items:center}
+#gcard .gsys b{font-weight:600;color:#fff}
+#gcard .gex li{display:flex;flex-direction:column;gap:2px}
+#gcard code{font:500 13px ui-monospace,Menlo,Consolas,monospace;color:var(--cyan2);background:var(--s2);border:1px solid var(--line);border-radius:6px;padding:2px 7px;align-self:flex-start}
+.gl.core{color:#ffd0f4;cursor:pointer}
+.gl.core.on{border-color:#ffd0f4}
 #gfail{left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;display:none}
 @media(prefers-reduced-motion:reduce){#gcard.on{animation:none}button{transition:none}}
 @media(max-width:700px){
@@ -245,7 +254,7 @@ body:not(.web) .web-only{display:none}
 #tact{background:none;color:var(--cyan);border:0;font-weight:600;min-height:34px}
 @media(prefers-reduced-motion:reduce){#ai,#ai.on{transition:none}}
 @media(max-width:1000px){#gtime{width:auto;left:auto;right:16px;transform:none;min-width:260px}}
-@media(max-width:700px){#gtime{left:16px;right:16px;bottom:64px;min-width:0}#gtools button{min-height:36px;padding:0 11px;font-size:13px}#gtags{display:none}#gcard{bottom:120px}}
+@media(max-width:700px){#gtime{left:16px;right:16px;bottom:64px;min-width:0}#gtools button{min-height:36px;padding:0 11px;font-size:13px}#gtags{display:none}#gcard{bottom:120px;max-height:calc(100dvh - 220px)}}
 </style>
 <script type="application/json" id="claude-artifacts-manifest">{"permissions":["shortcuts"]}</script>
 </head>
@@ -258,7 +267,7 @@ body:not(.web) .web-only{display:none}
 <div id="gact"><input id="gq" type="search" placeholder="Find a planet" aria-label="Find a note in the galaxy"><button type="button" id="gnotes">Open notes</button><form id="gcap"><input id="gcapin" placeholder="Launch a new thought…" aria-label="Capture a thought into the galaxy" autocomplete="off"><button type="button" class="mic" data-mic="gcapin" aria-label="Dictate a thought" aria-pressed="false" hidden><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5"/><path d="M3 7.5a5 5 0 0 0 10 0M8 12.5V15"/></svg></button><button class="pri">Launch</button></form></div>
 </div>
 <div id="gsys" class="g-ui" aria-label="Star systems"></div>
-<div id="ghint" class="g-ui">Drag to orbit · scroll to zoom · click a planet</div>
+<div id="ghint" class="g-ui">Click the bright core to see how it works · drag to orbit · scroll to zoom</div>
 <div id="gtime" class="g-ui"><button type="button" id="gplay" aria-label="Replay how the galaxy grew"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 3.2v9.6L12.6 8z"/></svg></button><input type="range" id="gtr" min="0" max="1000" value="1000" aria-label="Time machine: show notes up to a date"><span id="gtd">Now</span></div>
 <div id="gcard" class="g-ui" role="dialog" aria-label="Selected note"></div>
 <div id="gfail" class="g-ui glass" style="padding:24px"><p>The 3D galaxy can't run in this browser.</p><button type="button" class="pri" id="gfailb">Open notes</button></div>
@@ -341,20 +350,6 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const H=36e5,D=864e5,now=Date.now();
-const EX=[
-["Start here","resource",0,18,"This is your second brain: one place for every thought, so your head is free to think.\n\n## How it works\n- Capture anything in the box at the top. It lands in the Inbox.\n- Link ideas with double brackets, like [[Weekly review]]. A link to a note that does not exist yet creates it when you click.\n- Tag with #words. Make tasks with - [ ] and tick them right in the note.\n- Sort notes into Projects (with a finish line), Areas (ongoing), Resources (reference) and Archive.\n\nThe cortex on the right is your notes in 3D: each star a note, each beam a link. Drag it to spin. Ask your brain lets Claude answer from your notes.",1],
-["Garden redesign","project",3,12,"Goal: vegetables growing by May. #home #outdoors\n\n## Next actions\n- [x] Measure the south bed (3.6 m × 1.2 m)\n- [ ] Order timber for [[Raised beds]]\n- [ ] Pick a drip irrigation kit, under 120\n- [ ] Ask Sam about the old compost bin\n\nTomatoes and beans along the fence, herbs near the kitchen door. See [[Morning routine]] for when I can water."],
-["Raised beds","resource",30,11,"Notes from the allotment society talk. #outdoors\n\n- 30 cm deep is enough for most vegetables; 45 cm for carrots and parsnips\n- Untreated larch lasts about 10 years\n- Fill: roughly 60% topsoil, 40% compost\n- Keep beds narrow enough to reach the middle without stepping in\n\nUsed by [[Garden redesign]]."],
-["How to Take Smart Notes","resource",72,20,"Book by Sönke Ahrens. #reading #method\n\n- Write notes in your own words, one idea per note\n- Link every new note to an existing one, or it gets lost\n- Writing is the thinking, not the output of it\n\nThis is the method behind [[Start here]] and my [[Weekly review]]."],
-["Weekly review","area",20,16,"Every Sunday, 30 minutes. #method\n\n- [x] Empty the Inbox: file, link or delete each note\n- [ ] Check each project has a next action\n- [ ] Look at the cortex for lonely notes and link them\n- [x] Move finished projects to Archive\n\nIdea from [[How to Take Smart Notes]]."],
-["Health","area",50,14,"Ongoing. #health\n\n- Sleep target 7.5 hours, lights out 23:00\n- Walk 8,000 steps on weekdays\n- Dentist check-up due in March\n\nDaily habits live in [[Morning routine]]."],
-["Morning routine","area",8,9,"#health\n\n1. Water before coffee\n2. 10 minutes of [[Spanish practice]]\n3. Water the garden (from April)\n4. Plan the day: three things only\n\nPart of [[Health]]."],
-["Spanish practice","project",5,7,"Goal: hold a 10-minute conversation by the June trip. #learning\n\n- [x] Finish unit 4 (past tense)\n- [ ] Book a weekly tutor slot\n- [ ] Watch one episode a week without subtitles\n\nNew words this week: madrugar (to get up early), huerto (vegetable garden)."],
-["Side project ideas","inbox",1,4,"Rough thoughts, not sorted yet. #ideas\n\n- An app that turns voice memos into linked notes\n- A seed-swap board for the street\n- Write up what I learn from [[Garden redesign]] as a short guide"],
-["Trip to Valencia","project",26,2,"June, 6 nights. #travel #learning\n\n- [x] Book flights\n- [ ] Find a place near the old town\n- [ ] Day trip to the rice fields at Albufera\n\nPractise with [[Spanish practice]] before going."],
-[today(),"inbox",1,0,"## Schedule\n- 09:30 Standup\n- 12:30 Lunch with Sam\n- 16:00 [[Trip to Valencia]] planning\n\n## Notes\n\n## Done today\n"],
-].map(([t,ty,h,cd,b,pin],i)=>({id:"ex"+i,title:t,type:ty,body:b,pinned:!!pin,created:now-cd*D,updated:now-h*H,ex:true}));
-
 let notes=new Map(),cur=null,mode="local",col=null,filt={type:"all",tag:null,q:""},editing=false,lastDel=null;
 const saveT=new Map(),busy=new Map();
 const real=()=>[...notes.values()].filter(n=>!n.ex);
@@ -362,7 +357,7 @@ const real=()=>[...notes.values()].filter(n=>!n.ex);
 /* storage */
 function loadLocal(){for(const n of ls.get("sb-notes")||[])notes.set(n.id,n)}
 function persistLocal(){ls.set("sb-notes",real())}
-function maybeExamples(){if(!real().length&&!ls.get("sb-noex"))for(const n of EX)notes.set(n.id,{...n})}
+function maybeExamples(){}
 async function write(n){
  if(mode!=="db"){persistLocal();return}
  if(busy.get(n.id)){busy.set(n.id,2);return}
@@ -603,7 +598,7 @@ document.querySelectorAll("#ask [data-p]").forEach(b=>b.onclick=()=>{$("#askq").
 const HOOK={chime(){},flare(){},moon(){},tour(){}};
 /* galaxy home */
 const GX=(()=>{
- const off={ok:false,sync(){},start(){},stop(){},select(){},highlight(){},suggest(){},constellation(){},setTime(){},tour(){},dist(){return 27}};
+ const off={ok:false,guide(){},sync(){},start(){},stop(){},select(){},highlight(){},suggest(){},constellation(){},setTime(){},tour(){},dist(){return 27}};
  const T=window.THREE;if(!T)return off;
  const cv=$("#gcv");let R;
  try{R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:"high-performance"})}catch(e){return off}
@@ -678,13 +673,20 @@ const GX=(()=>{
   if(sel&&!notes.has(sel))select(null);else if(sel)card();
  }
  const V=new T.Vector3(),Q=new T.Vector3(),C=new T.Vector3();
- function card(){const n=notes.get(sel),el=$("#gcard");if(!n){el.className="g-ui";return}
+ function card(){const n=notes.get(sel),el=$("#gcard");if(!n){if(!guideOn)el.className="g-ui";return}
   const out=linksOf(n.body).map(byTitle).filter(Boolean),inn=[...notes.values()].filter(m=>m.id!==n.id&&linksOf(m.body).some(t=>t.toLowerCase()===n.title.toLowerCase()));
   const nb=[...new Map([...out,...inn].map(m=>[m.id,m])).values()],words=(n.body.match(/\S+/g)||[]).length,[d,t]=tasksOf(n.body);
   const ex=n.body.replace(/\[\[|\]\]/g,"").replace(/^#+ /gm,"").replace(/^\s*[-*] (\[.\] )?/gm,"").replace(/\s+/g," ").trim();
   el.innerHTML=`<div class="k"><span class="dot" style="background:${TC[n.type]};color:${TC[n.type]}"></span><span class="k" style="font-size:13px;color:var(--mute)">${ONE[n.type]||"Inbox"} system · edited ${ago(n.updated)}${ago(n.updated)==="now"?"":" ago"}</span></div><h2>${esc(n.title||"Untitled")}</h2><p>${esc(ex.slice(0,170))}${ex.length>170?"…":""}</p><div class="k" style="font-size:13px;color:var(--mute);gap:14px"><span>${words} words</span><span>${nb.length} connection${nb.length===1?"":"s"}</span>${t?`<span>${d}/${t} tasks</span>`:""}</div>${nb.length?`<div class="chips">${nb.slice(0,6).map(m=>`<button type="button" class="chip" data-hop="${esc(m.id)}"><span class="dot" style="background:${TC[m.type]};color:${TC[m.type]}"></span>${esc(m.title)}</button>`).join("")}</div>`:""}<div class="row"><button type="button" class="pri" data-open="${esc(n.id)}">Open note</button>${HOOK.canSay?`<button type="button" data-say="${esc(n.id)}">Read aloud</button>`:""}<button type="button" data-close>Back to galaxy</button></div>`;
   el.className="g-ui on"}
- function select(id){sel=id;if(id)focusSys=-1;else focusSys=-1;if(id){gd.d=4.6;gd.ph=1.15}else{goal.set(0,0,0);gd.d=27;gd.ph=1.08}card()}
+ function guide(){sel=null;focusSys=-1;guideOn=true;goal.set(0,0,0);gd.d=27;gd.ph=1.08;const el=$("#gcard");
+  const ex=(c,t)=>`<li><code>${c}</code><span>${t}</span></li>`;
+  el.innerHTML=`<div class="k"><span class="dot" style="background:#ffd0f4;color:#ffd0f4"></span><span class="k" style="font-size:13px;color:var(--mute)">The core · how it works</span></div><h2>Your second brain</h2><p>One place for every thought, so your head is free to think. Every note is a planet. It orbits the star of its type, and links between notes glow as arcs.</p>
+<h3>The five stars</h3><ul class="gsys">${TYPES.map(([k,l])=>`<li><span class="dot" style="background:${TC[k]};color:${TC[k]}"></span><b>${l}</b><span>${{inbox:"new thoughts, not sorted yet",project:"a goal with a finish line",area:"ongoing, like Health or Home",resource:"reference and interests",archive:"done, kept for later"}[k]}</span></li>`).join("")}</ul>
+<h3>Write these in a note</h3><ul class="gex">${ex("[[Trip to Valencia]]","links two notes with an arc")}${ex("#travel","adds a tag, and a constellation")}${ex("- [ ] Book flights","a task: a comet circles until it's done")}${ex("- 09:30 Standup","in today's note, becomes a moon")}</ul>
+<h3>Watch it move</h3><p>Notes you work on orbit closer to their star. Ones you leave alone drift out and fade. Drag the time slider to replay how your galaxy grew.</p>
+<div class="row"><button type="button" class="pri" data-first>Write my first note</button><button type="button" data-close>Close</button></div>`;el.className="g-ui on guide";el.scrollTop=0}
+ function select(id){guideOn=false;sel=id;if(id)focusSys=-1;else focusSys=-1;if(id){gd.d=4.6;gd.ph=1.15}else{goal.set(0,0,0);gd.d=27;gd.ph=1.08}card()}
  function sysFocus(i){sel=null;focusSys=i;goal.copy(SYS[i].pos);gd.d=10;gd.ph=1;card()}
  function frame(now){
   raf=running?requestAnimationFrame(frame):0;const dt=Math.min(.05,(now-(last||now))/1000);last=now;tt+=dt;
@@ -718,14 +720,16 @@ const GX=(()=>{
   const place=(el,pos,dx,dy)=>{V.copy(pos).project(cam);if(V.z>1||Math.abs(V.x)>1.2||Math.abs(V.y)>1.2){el.style.display="none";return null}el.style.display="flex";const x=(V.x+1)/2*w,y=(1-V.y)/2*h;el.style.transform=`translate(${(x+dx).toFixed(1)}px,${(y+dy).toFixed(1)}px)`;return[x,y]};
   SYS.forEach(s=>{Q.copy(s.pos);Q.y-=.9;place(s.el,Q,-s.el.offsetWidth/2,4)});
   const nbs=new Set();if(sel)for(const L of LK){if(L.a===sel)nbs.add(L.b);if(L.b===sel)nbs.add(L.a)}
-  scr=[];for(const[id,p]of PL){const near=cam.position.distanceTo(p.m.position)<8,show=p.tv>.5&&(id===sel||id===hov||nbs.has(id)||(near&&!sel)||(!sel&&focusSys===p.sys)||(match&&match.has(id)));
+  scr=[];{Q.set(0,0,0);const r0=place(coreEl,Q,-coreEl.offsetWidth/2,26);if(r0)scr.push(["core",r0[0],r0[1]]);coreEl.style.display=r0&&!sel&&!guideOn?"flex":"none";coreEl.classList.toggle("on",hov==="core")}
+  for(const[id,p]of PL){const near=cam.position.distanceTo(p.m.position)<8,show=p.tv>.5&&(id===sel||id===hov||nbs.has(id)||(near&&!sel)||(!sel&&focusSys===p.sys)||(match&&match.has(id)));
    p.moons.forEach((mo,i)=>{if(p.tv>.5&&(id===sel||near)){const r2=place(mo.el,mo.mesh.position,8,-8);if(r2)scr.push(["moon:"+id+":"+i,r2[0],r2[1]])}else mo.el.style.display="none"});
    V.copy(p.m.position).project(cam);if(V.z<1&&p.tv>.5)scr.push([id,(V.x+1)/2*w,(1-V.y)/2*h]);
    if(!show){p.el.style.display="none";continue}p.el.classList.toggle("on",id===sel);place(p.el,p.m.position,12,-12)}
   R.render(S,cam);
  }
- let scr=[],drag=null;const ptr=new Map();
- const pick=(x,y)=>{let b=null,bd=28;for(const[id,px,py]of scr){const d=Math.hypot(px-x,py-y);if(d<bd){bd=d;b=id}}return b};
+ let scr=[],drag=null,guideOn=false;const ptr=new Map();
+ const coreEl=document.createElement("div");coreEl.className="gl core";coreEl.innerHTML="<i></i>How it works";$("#glabels").append(coreEl);
+ const pick=(x,y)=>{let b=null,bd=28;for(const[id,px,py]of scr){const d=Math.hypot(px-x,py-y)-(id==="core"?14:0);if(d<bd){bd=d;b=id}}return b};
  const sysPick=(x,y)=>{let b=-1;SYS.forEach((s,i)=>{V.copy(s.pos).project(cam);const d=Math.hypot((V.x+1)/2*cv.clientWidth-x,(1-V.y)/2*cv.clientHeight-y);if(d<30)b=i});return b};
  cv.addEventListener("pointerdown",e=>{if(tourList.length)tour(false);ptr.set(e.pointerId,[e.clientX,e.clientY]);cv.setPointerCapture(e.pointerId);drag={m:0,p:ptr.size>1?Math.hypot(...[...ptr.values()].reduce((a,v,i)=>i?[a[0]-v[0],a[1]-v[1]]:v,[0,0])):0}});
  cv.addEventListener("pointermove",e=>{const b=cv.getBoundingClientRect();
@@ -733,11 +737,11 @@ const GX=(()=>{
   const pv=ptr.get(e.pointerId);if(!pv)return;const dx=e.clientX-pv[0],dy=e.clientY-pv[1];ptr.set(e.pointerId,[e.clientX,e.clientY]);drag.m+=Math.abs(dx)+Math.abs(dy);
   if(ptr.size>1){const v=[...ptr.values()],d=Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1]);if(drag.p)gd.d=Math.max(2.5,Math.min(70,gd.d*drag.p/d));drag.p=d;return}
   cs.th-=dx*.006;cs.ph=Math.max(.2,Math.min(1.5,cs.ph-dy*.006));gd.ph=cs.ph});
- const up=e=>{ptr.delete(e.pointerId);if(!drag)return;const m=drag.m;if(ptr.size)return;drag=null;if(m<6&&e.type==="pointerup"){const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,id=pick(x,y);if(id&&id.startsWith("moon:")){const[,pid,i]=id.split(":");const q=PL.get(pid);if(q&&q.moons[+i])HOOK.moon(pid,q.moons[+i]);return}if(id){select(id);return}const s=sysPick(x,y);if(s>=0)sysFocus(s);else if(sel)select(null)}};
+ const up=e=>{ptr.delete(e.pointerId);if(!drag)return;const m=drag.m;if(ptr.size)return;drag=null;if(m<6&&e.type==="pointerup"){const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,id=pick(x,y);if(id==="core"){guide();return}if(id&&id.startsWith("moon:")){const[,pid,i]=id.split(":");const q=PL.get(pid);if(q&&q.moons[+i])HOOK.moon(pid,q.moons[+i]);return}if(id){select(id);return}const s=sysPick(x,y);if(s>=0)sysFocus(s);else if(sel)select(null)}};
  cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);cv.addEventListener("pointerleave",()=>{hov=null});
  cv.addEventListener("wheel",e=>{e.preventDefault();gd.d=Math.max(2.5,Math.min(70,gd.d*Math.exp(e.deltaY*.0012)))},{passive:false});
  $("#gsys").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b)sysFocus(+b.dataset.s)});
- $("#gcard").addEventListener("click",e=>{const h=e.target.closest("[data-hop]"),o=e.target.closest("[data-open]");if(h)select(h.dataset.hop);else if(o){open(o.dataset.open);page("notes")}else if(e.target.closest("[data-close]"))select(null)});
+ $("#gcard").addEventListener("click",e=>{const h=e.target.closest("[data-hop]"),o=e.target.closest("[data-open]");if(h)select(h.dataset.hop);else if(o){open(o.dataset.open);page("notes")}else if(e.target.closest("[data-close]"))select(null);else if(e.target.closest("[data-first]")){select(null);const i=$("#gcapin");i.focus();i.placeholder="Type a thought, then press Launch"}});
  $("#gq").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();match=q?new Set([...notes.values()].filter(n=>(n.title+" "+n.body).toLowerCase().includes(q)).map(n=>n.id)):null});
  $("#gq").addEventListener("keydown",e=>{if(e.key==="Enter"&&match&&match.size)select([...match][0])});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.dataset.page==="galaxy"){if(tourList.length)tour(false);else if(sel)select(null)}});
@@ -748,7 +752,7 @@ const GX=(()=>{
   const ids=[...notes.values()].filter(n=>tagsOf(n.body).includes(tag)).sort((a,b)=>a.created-b.created).map(n=>n.id).filter(id=>PL.has(id));if(!ids.length){match=null;return}
   cons=ids;const g=new T.BufferGeometry();g.setAttribute("position",new T.BufferAttribute(new Float32Array(ids.length*3),3));consLine=new T.Line(g,new T.LineBasicMaterial({color:0xffc24b,transparent:true,opacity:.8,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false}));S.add(consLine);match=new Set(ids)}
  function suggest(pairs){for(const g2 of sugg){S.remove(g2.line);g2.line.geometry.dispose()}sugg=(pairs||[]).filter(([a,b])=>PL.has(a)&&PL.has(b)).map(([a,b])=>{const g=new T.BufferGeometry();g.setAttribute("position",new T.BufferAttribute(new Float32Array(75),3));const line=new T.Line(g,new T.LineDashedMaterial({color:0x7df2ff,dashSize:.16,gapSize:.12,transparent:true,opacity:.95,toneMapped:false}));S.add(line);return{a,b,line}});match=sugg.length?new Set(sugg.flatMap(g2=>[g2.a,g2.b])):null}
- return{ok:true,sync,select,tour,constellation,suggest,highlight(ids){match=ids&&ids.size?ids:null},setTime(t){tm=t},dist(){return cs.d},start(){running=true;last=0;if(!raf)raf=requestAnimationFrame(frame)},stop(){running=false}};
+ return{ok:true,sync,select,guide,tour,constellation,suggest,highlight(ids){match=ids&&ids.size?ids:null},setTime(t){tm=t},dist(){return cs.d},start(){running=true;last=0;if(!raf)raf=requestAnimationFrame(frame)},stop(){running=false}};
 })();
 function page(p){if(p==="galaxy"&&!GX.ok){$("#gfail").style.display="block"}document.body.dataset.page=p;if(p==="galaxy")GX.start();else{GX.stop();kick()}if(location.hash.slice(1)!==p)history.replaceState(null,"","#"+p)}
 $("#gnotes").onclick=()=>page("notes");$("#gfailb").onclick=()=>page("notes");$("#gohome").onclick=()=>page("galaxy");
@@ -952,7 +956,7 @@ setTimeout(()=>{if(!WEB&&new Date().getDay()===0&&!byTitle("Weekly review "+toda
 
 /* boot */
 loadLocal();maybeExamples();
-cur=([...notes.values()].find(n=>n.title==="Start here")||{}).id||null;
+cur=([...notes.values()].sort((a,b)=>b.updated-a.updated)[0]||{}).id||null;
 render();view("note");page(location.hash==="#notes"?"notes":"galaxy");
 setStatus(window.claude?"Connecting…":"Saved in this browser");
 if(window.claude&&claude.use)connect();
