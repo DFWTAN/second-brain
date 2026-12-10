@@ -356,7 +356,8 @@ const real=()=>[...notes.values()].filter(n=>!n.ex);
 
 /* storage */
 function loadLocal(){for(const n of ls.get("sb-notes")||[])notes.set(n.id,n)}
-function persistLocal(){ls.set("sb-notes",real())}
+let lsWarned=false;
+function persistLocal(){try{localStorage.setItem("sb-notes",JSON.stringify(real()));if(mode!=="db")setStatus("Saved in this browser")}catch(e){setStatus("Not saved: this browser is blocking storage");if(!lsWarned){lsWarned=true;toast("This browser isn't letting the site save notes. Private browsing or an in-app browser can do this. Open the link in Safari or Chrome.")}}}
 function maybeExamples(){}
 async function write(n){
  if(mode!=="db"){persistLocal();return}
@@ -955,6 +956,7 @@ use("desktop").then(async d=>{if(!d)return;
 setTimeout(()=>{if(!WEB&&new Date().getDay()===0&&!byTitle("Weekly review "+today()))toast("It's Sunday. Your weekly review is ready.",false,["Open",()=>openAI("week")])},2500);
 
 /* boot */
+try{navigator.storage&&navigator.storage.persist&&!window.claude&&navigator.storage.persist().catch(()=>{})}catch(e){}
 loadLocal();maybeExamples();
 cur=([...notes.values()].sort((a,b)=>b.updated-a.updated)[0]||{}).id||null;
 render();view("note");page(location.hash==="#notes"?"notes":"galaxy");
