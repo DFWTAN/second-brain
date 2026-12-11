@@ -315,6 +315,30 @@ body[data-theme=dawn] #galaxy{background:#0d1b3d}
 @media(pointer:coarse){*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}#gcap input,#gq{background:rgba(12,8,30,.94)}#gcard{background:rgba(12,8,30,.97)}#sheet,#pal{background:rgba(3,1,10,.82)}}
 #toast{cursor:pointer;touch-action:pan-y}
 @media(max-width:700px){.themes{grid-template-columns:1fr}#fpill{top:auto;bottom:16px;right:50%;transform:translateX(50%)}}
+
+/* richer look */
+body.bh #galaxy::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 75% 70% at 55% 50%,transparent 50%,rgba(0,0,0,.6) 100%)}
+body.bh #glabels{z-index:2}
+body.bh #bhhi{font-size:28px;background:linear-gradient(100deg,#fff 0%,#fff3e4 45%,#ffc995 75%,#ff9fd0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#bhtop::before{content:"";position:absolute;left:-60px;top:-60px;right:-80px;bottom:-60px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 30% 40%,rgba(0,0,0,.72),rgba(0,0,0,.4) 50%,transparent 72%)}
+.bhstats{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:11.5px;color:#a3a3ad;font-variant-numeric:tabular-nums}
+.bhstats span{display:inline-flex;align-items:center;gap:6px}.bhstats i{width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.bhstats b{color:#f2f2f4;font-weight:600}
+.bhg::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gc);box-shadow:0 0 10px var(--gc),0 0 3px var(--gc);margin-bottom:3px}
+.bhg span{color:color-mix(in srgb,var(--gc) 70%,#fff)}
+.bhrec li i{width:5px;height:5px;border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c);align-self:center;flex:none}
+.bhpill,#bhbar,body.bh #gcap,body.bh #gtime,#bhmore,#bhpanel,.bhhm{backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 40px rgba(0,0,0,.45)}
+.bhpill,#bhbar,body.bh #gcap,body.bh #gtime{background:linear-gradient(180deg,rgba(38,36,44,.72),rgba(18,18,22,.72))}
+#bhhomeb{border-color:rgba(255,200,150,.28)}
+#bhbar button:hover{color:#fff;background:rgba(255,255,255,.08);box-shadow:0 0 14px rgba(255,214,170,.15)}
+body.bh #gcap:focus-within{border-color:rgba(255,200,150,.45);box-shadow:0 0 0 4px rgba(255,190,130,.08),0 10px 40px rgba(0,0,0,.45)}
+body.bh #gcap button[type=submit],body.bh #gcap .pri{background:linear-gradient(135deg,#fff,#ffe1c4);color:#111}
+#bhpb h2.t{padding-left:12px;border-left:3px solid var(--gc,#fff)}
+#bhpb .pg i{background:var(--c,#ddd);box-shadow:0 0 6px var(--c,#ddd)}
+.bhhm{background:linear-gradient(180deg,rgba(24,22,30,.94),rgba(14,14,18,.96))}
+.bhc{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 9%,transparent),rgba(255,255,255,.015) 55%)}
+.bhc b{text-shadow:0 0 24px color-mix(in srgb,var(--c) 45%,transparent)}
+@media(max-width:700px){body.bh #bhhi{font-size:22px}.bhstats{gap:10px}}
 /* black hole style */
 body.bh{--bg:#000;--s1:#0c0c0e;--s2:#141417;--s3:#1c1c21;--ink:#ececee;--mute:#8d8d96;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);--cyan:#f1f1f3;--cyan2:#ffffff;--mag:#ffffff;font-family:Inter,-apple-system,system-ui,sans-serif}
 body.bh::before{background:#000}
@@ -450,7 +474,7 @@ body.bh h2,body.bh h3{font-family:Inter,-apple-system,system-ui,sans-serif}
 <div id="ghint" class="g-ui">Click the bright core to see how it works · drag to orbit · scroll to zoom</div>
 <div id="gtime" class="g-ui"><button type="button" id="gplay" aria-label="Replay how the galaxy grew"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 3.2v9.6L12.6 8z"/></svg></button><input type="range" id="gtr" min="0" max="1000" value="1000" aria-label="Time machine: show notes up to a date"><span id="gtd">Now</span></div>
 <div id="gcard" class="g-ui" role="dialog" aria-label="Selected note"></div>
-<div id="bhtop" class="bhui"><div class="bhbrand"><b>Second Brain</b><span><span id="bhname">Your galaxy</span> · <span id="bhfps">60 fps</span></span></div><h1 id="bhhi">Hello.</h1><p class="bhsince" id="bhsince"></p><p class="bhsum" id="bhsum"></p><ul class="bhrec" id="bhrec"></ul></div>
+<div id="bhtop" class="bhui"><div class="bhbrand"><b>Second Brain</b><span><span id="bhname">Your galaxy</span> · <span id="bhfps">60 fps</span></span><div class="bhstats" id="bhstats"></div></div><h1 id="bhhi">Hello.</h1><p class="bhsince" id="bhsince"></p><p class="bhsum" id="bhsum"></p><ul class="bhrec" id="bhrec"></ul></div>
 <button type="button" id="bhback" class="bhpill bhui" hidden><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg><span></span></button>
 <div id="bhpills" class="bhui"><button type="button" id="bhhomeb" class="bhpill">Home</button><span id="bhright"><span id="bhdue"></span><button type="button" id="bhpagesb" class="bhpill">Pages</button></span></div>
 <div id="bhcapw" class="bhui"></div>
@@ -823,9 +847,9 @@ function BHX(){
  let sd=7;const rn=()=>(sd=sd*16807%2147483647)/2147483647,gs=()=>rn()+rn()+rn()-1.5;
  const PX={value:1},TT={value:0};
  const ptsMat=(att)=>new T.ShaderMaterial({uniforms:{t:TT,px:PX},transparent:true,depthWrite:false,blending:T.AdditiveBlending,
-  vertexShader:`attribute float size;attribute float alpha;attribute float tw;varying float vA;uniform float t;uniform float px;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=max(1.,size*px*${att?"(46./-mv.z)":"1."});vA=alpha*(.78+.22*sin(t*1.7+tw*50.));gl_Position=projectionMatrix*mv;}`,
-  fragmentShader:`varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,d);a*=a;if(a<.01)discard;gl_FragColor=vec4(vec3(1.,.97,.92)*a*vA,1.);}`});
- const mkPts=(n,att,fill)=>{const g=new T.BufferGeometry(),P=new Float32Array(n*3),Z=new Float32Array(n),A=new Float32Array(n),W=new Float32Array(n);for(let i=0;i<n;i++){const[x,y,z,s,a]=fill(i);P[i*3]=x;P[i*3+1]=y;P[i*3+2]=z;Z[i]=s;A[i]=a;W[i]=rn()}
+  vertexShader:`attribute float size;attribute float alpha;attribute float tw;attribute vec3 col;varying float vA;varying vec3 vC;uniform float t;uniform float px;void main(){vC=col;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=max(1.,size*px*${att?"(46./-mv.z)":"1."});vA=alpha*(.78+.22*sin(t*1.7+tw*50.));gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`varying float vA;varying vec3 vC;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,d);float c=smoothstep(.16,0.,d);a=a*a+c*.6;if(a<.01)discard;gl_FragColor=vec4(mix(vC,vec3(1.),c*.7)*a*vA,1.);}`});
+ const mkPts=(n,att,fill)=>{const g=new T.BufferGeometry(),P=new Float32Array(n*3),Z=new Float32Array(n),A=new Float32Array(n),W=new Float32Array(n),C=new Float32Array(n*3);for(let i=0;i<n;i++){const[x,y,z,s,a,cr=1,cg=.97,cb=.92]=fill(i);P[i*3]=x;P[i*3+1]=y;P[i*3+2]=z;Z[i]=s;A[i]=a;W[i]=rn();C[i*3]=cr;C[i*3+1]=cg;C[i*3+2]=cb}g.setAttribute("col",new T.BufferAttribute(C,3));
   g.setAttribute("position",new T.BufferAttribute(P,3));g.setAttribute("size",new T.BufferAttribute(Z,1));g.setAttribute("alpha",new T.BufferAttribute(A,1));g.setAttribute("tw",new T.BufferAttribute(W,1));return new T.Points(g,ptsMat(att))};
  // distant stars + dust cloud
  const far=mkPts(2600,false,()=>{const u=rn()*2-1,th=rn()*6.2832,r=300,q=Math.sqrt(1-u*u);return[r*q*Math.cos(th),r*u,r*q*Math.sin(th),1+rn()*1.6,.25+rn()*.5]});S.add(far);
@@ -836,6 +860,21 @@ function BHX(){
   for(let y=0;y<256;y++)for(let X=0;X<256;X++){let v=0,amp=.5,fr=4/256;for(let o=0;o<5;o++){v+=amp*nz(X*fr,y*fr);amp*=.5;fr*=2}const dx=X/128-1,dy=y/128-1,fall=Math.max(0,1-Math.sqrt(dx*dx+dy*dy));const a=Math.pow(Math.max(0,v-.3)*1.6,1.6)*fall*255;const k=(y*256+X)*4;im.data[k]=im.data[k+1]=im.data[k+2]=235;im.data[k+3]=a}
   x.putImageData(im,0,0);return new T.CanvasTexture(c)})();
  const smoke=new T.Group();for(let i=0;i<9;i++){const m=new T.Sprite(new T.SpriteMaterial({map:smokeTex,transparent:true,opacity:.07+rn()*.06,depthWrite:false,blending:T.AdditiveBlending,color:0xd8d4cc}));const a=rn()*6.28,r=8+rn()*26,s=26+rn()*34;m.position.set(Math.cos(a)*r,gs()*6,Math.sin(a)*r);m.scale.set(s,s,1);m.material.rotation=rn()*6.28;smoke.add(m)}S.add(smoke);
+
+ // spiral arms around the black hole
+ const armCol=r=>{const k=Math.min(1,Math.max(0,(r-3)/26));return k<.35?[1,.82-k*.4,.6-k*.3]:k<.65?[1,.6,.82]:[.55+.2*(1-k),.72,1]};
+ const arms=mkPts(9000,true,i=>{const arm=i%3,t=Math.pow(rn(),.85),r=3+t*30,th=arm*2.094+Math.log(r)*2.6+gs()*.32;const c=armCol(r);return[Math.cos(th)*r+gs()*.7,gs()*(.18+r*.025),Math.sin(th)*r+gs()*.7,1+rn()*1.6,.32+rn()*.5*(1-t*.4),...c]});S.add(arms);
+ // milky way band and far galaxies
+ const mw=new T.Group();mw.rotation.set(.9,.3,.5);S.add(mw);
+ mw.add(mkPts(8000,false,()=>{const a=rn()*6.2832,b=gs()*.16,R2=290,c=rn();return[Math.cos(a)*Math.cos(b)*R2,Math.sin(b)*R2,Math.sin(a)*Math.cos(b)*R2,.8+rn()*1.5,.12+rn()*.45,...(c<.15?[1,.78,.6]:c<.4?[.75,.85,1]:[1,.97,.94])]}));
+ const tint=(col,o,sz,pos)=>{const m=new T.Sprite(new T.SpriteMaterial({map:smokeTex,transparent:true,opacity:o,depthWrite:false,blending:T.AdditiveBlending,color:col}));m.scale.set(sz,sz*.6,1);m.position.copy(pos);m.material.rotation=rn()*6.28;return m};
+ const farNeb=new T.Group();S.add(farNeb);
+ for(let i=0;i<10;i++){const a=i/10*6.2832+rn()*.4;farNeb.add(tint([0x8fb8ff,0xc8a2ff,0xffc2e2][i%3],.07+rn()*.05,150+rn()*90,new T.Vector3(Math.cos(a)*240,gs()*30,Math.sin(a)*240)))}
+ mw.add(...[0,1,2,3,4,5].map(i=>{const a=i/6*6.2832;return tint(0xbfd2ff,.05,170,new T.Vector3(Math.cos(a)*270,0,Math.sin(a)*270))}));
+ [[0x6b46ff,-60,20,-180],[0x18b6c9,170,-40,-90],[0xd2368f,-150,-30,120],[0x3a6bff,90,60,170]].forEach(([c,x,y,z])=>farNeb.add(tint(c,.13,230,new T.Vector3(x,y,z))));
+ // relativistic jets
+ const jetTex=(()=>{const c=document.createElement("canvas");c.width=64;c.height=256;const x=c.getContext("2d"),im=x.createImageData(64,256);for(let y=0;y<256;y++)for(let X=0;X<64;X++){const u=(X-31.5)/32,v=y/255,w=.1+v*.6,a=Math.exp(-u*u/(w*w)*3)*Math.pow(1-v,2.2)*Math.min(1,v*6)*(.75+.25*Math.sin(v*40))*255;const k=(y*64+X)*4;im.data[k]=im.data[k+1]=im.data[k+2]=255;im.data[k+3]=a}x.putImageData(im,0,0);return new T.CanvasTexture(c)})();
+ const jets=new T.Group();S.add(jets);[1,-1].forEach(sg=>[0,1.5708].forEach(ry=>{const m=new T.Mesh(new T.PlaneGeometry(3.4,8),new T.MeshBasicMaterial({map:jetTex,color:0x9fc4ff,transparent:true,opacity:.3,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide}));m.position.y=sg*4.7;m.rotation.set(sg<0?Math.PI:0,ry,0);jets.add(m)}));
  // orbit arcs with comet heads
  const glowTex=(()=>{const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d"),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.25,"rgba(255,255,255,.55)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,64,64);return new T.CanvasTexture(c)})();
  const spr=(s,o)=>{const m=new T.Sprite(new T.SpriteMaterial({map:glowTex,transparent:true,opacity:o,depthWrite:false,blending:T.AdditiveBlending}));m.scale.set(s,s,1);return m};
@@ -844,10 +883,10 @@ function BHX(){
   const head=spr(1.1,.95);head.position.set(r,0,0);const grp=new T.Group(),piv=new T.Group();piv.add(ln,head);grp.add(piv);grp.rotation.set(gs()*.9+(i%2?.35:-.25),rn()*6.28,gs()*.5);piv.rotation.y=rn()*6.28;S.add(grp);arcs.push({piv,sp:(.03+rn()*.05)*(i%2?1:-1)})}
  // black hole
  const occ=new T.Mesh(new T.CircleGeometry(1,64),new T.MeshBasicMaterial({color:0x000000,depthTest:false,depthWrite:false}));occ.renderOrder=5;S.add(occ);
- const BHU={t:TT,el:{value:.2},fs:{value:1}};
+ const DISK={gold:[1,.74,.48],ice:[.55,.78,1],rose:[1,.55,.72],white:[.92,.92,1]};let DK="gold";try{DK=JSON.parse(localStorage.getItem("sb-disk"))||"gold"}catch(e){}const BHU={t:TT,el:{value:.2},fs:{value:1},dc:{value:new T.Vector3(...(DISK[DK]||DISK.gold))}};jets.children.forEach(m=>m.material.color.setRGB(...(DK==="gold"?[.62,.77,1]:DISK[DK]||DISK.gold)));
  const bh=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:BHU,transparent:true,depthTest:false,depthWrite:false,blending:T.AdditiveBlending,
   vertexShader:"varying vec2 vU;void main(){vU=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
-  fragmentShader:`uniform float t,el,fs;varying vec2 vU;
+  fragmentShader:`uniform float t,el,fs;uniform vec3 dc;varying vec2 vU;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
 float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(p);p*=2.07;a*=.5;}return s;}
@@ -864,12 +903,15 @@ void main(){vec2 p=vU*8.;float r0=length(p),e=max(el,.05);vec2 dp=vec2(p.x,p.y/e
  float st=exp(-abs(p.y)*7.)*exp(-abs(p.x)*.28)*.55*(1.-e*.8);
  float gl=.22*exp(-r0*.5);
  float tot=I+L+pr+st+gl;
- vec3 col=mix(vec3(1.,.74,.48),vec3(1.,.95,.86),clamp(tot*.55,0.,1.));
+ vec3 col=mix(dc,vec3(1.,.96,.9),clamp(tot*.5,0.,1.));
  gl_FragColor=vec4(col*tot*1.05,1.);}`}));
  bh.renderOrder=6;S.add(bh);const BHS=7.5;bh.scale.setScalar(BHS);occ.scale.setScalar(BHS/8);
  // notes as star clusters
  const GRP=TYPES.map(([k,l],i)=>{const a=i/5*6.2832+.35;return{k,l,ang:a,pos:new T.Vector3(Math.cos(a)*10.5,(i%2?.7:-.5),Math.sin(a)*10.5),el:null,n:0,ideas:0}});
- GRP.forEach(g=>{g.el=document.createElement("button");g.el.type="button";g.el.className="bhg";g.el.dataset.g=g.k;$("#glabels").append(g.el)});
+ const GC={inbox:[1,.45,.85],project:[.35,.85,1],area:[1,.76,.36],resource:[.68,.52,1],archive:[.62,.64,.78]},mixW=(c,k)=>c.map(v=>v*k+(1-k));
+ GRP.forEach(g=>{g.el=document.createElement("button");g.el.type="button";g.el.className="bhg";g.el.dataset.g=g.k;g.el.style.setProperty("--gc",`rgb(${(GC[g.k]||[1,1,1]).map(v=>Math.round(v*255)).join(",")})`);$("#glabels").append(g.el);
+  g.neb=new T.Group();for(let i=0;i<3;i++){const m=tint(new T.Color(...GC[g.k]),.16,6+rn()*5,new T.Vector3(g.pos.x+gs()*1.5,g.pos.y+gs()*.6,g.pos.z+gs()*1.5));m.scale.y=m.scale.x*.75;g.neb.add(m)}S.add(g.neb)});
+ const HALO=new T.Group();S.add(HALO);let halos=[],pulses=[];
 
  /* motion: task comets, calendar moons, shooting stars, supernovas, falling notes */
  const FX=new T.Group();S.add(FX);let fxs=[],orb=[],moonEls=[],prevIds=null,prevType=new Map(),prevPos=new Map(),prevE=-1;
@@ -904,12 +946,14 @@ void main(){vec2 p=vU*8.;float r0=length(p),e=max(el,.05);vec2 dp=vec2(p.x,p.y/e
  function disposeObj(o){if(!o)return;S.remove(o);o.geometry.dispose();o.material.dispose()}
  function build(){[notePts,ideaPts,lines,linkLines].forEach(disposeObj);
   const N=NS.length;let sd2=1;const r3=()=>(sd2=sd2*16807%2147483647)/2147483647;
-  notePts=mkPts(Math.max(1,N),true,i=>NS[i]?[NS[i].pos.x,NS[i].pos.y,NS[i].pos.z,NS[i].size,1]:[0,-999,0,0,0]);
-  const ideas=[],seg=[];NS.forEach((s,i)=>{sd2=hsh(s.n.id)||1;for(let j=0;j<s.k;j++){const a=r3()*6.2832,b=(r3()-.5)*2.2,d=.35+Math.pow(r3(),.7)*1.5;const p=[s.pos.x+Math.cos(a)*d,s.pos.y+b*d*.45,s.pos.z+Math.sin(a)*d];ideas.push([...p,1.9+r3()*1.6,.75+r3()*.25,i]);if(j<6)seg.push(s.pos.x,s.pos.y,s.pos.z,...p)}});
-  ideaPts=mkPts(Math.max(1,ideas.length),true,i=>ideas[i]?ideas[i].slice(0,5):[0,-999,0,0,0]);ideaPts.userData.owner=ideas.map(x=>x[6]);
+  notePts=mkPts(Math.max(1,N),true,i=>NS[i]?[NS[i].pos.x,NS[i].pos.y,NS[i].pos.z,NS[i].size,1,...mixW(GC[NS[i].g.k]||[1,1,1],.35)]:[0,-999,0,0,0]);
+  halos.forEach(h=>HALO.remove(h.m));halos=NS.map((s,i)=>{const m=spr(1.3+s.size*.22,.3);m.material.color.setRGB(...(GC[s.g.k]||[1,1,1]));m.position.copy(s.pos);HALO.add(m);return{m,s,base:1.3+s.size*.22,ph:i*1.7}});GRP.forEach(g=>g.neb.visible=!!g.n);
+  const ideas=[],seg=[];NS.forEach((s,i)=>{sd2=hsh(s.n.id)||1;for(let j=0;j<s.k;j++){const a=r3()*6.2832,b=(r3()-.5)*2.2,d=.35+Math.pow(r3(),.7)*1.5;const p=[s.pos.x+Math.cos(a)*d,s.pos.y+b*d*.45,s.pos.z+Math.sin(a)*d];ideas.push([...p,1.9+r3()*1.6,.75+r3()*.25,...mixW(GC[s.g.k]||[1,1,1],.6),i]);if(j<6)seg.push(s.pos.x,s.pos.y,s.pos.z,...p)}});
+  ideaPts=mkPts(Math.max(1,ideas.length),true,i=>ideas[i]?ideas[i].slice(0,8):[0,-999,0,0,0]);ideaPts.userData.owner=ideas.map(x=>x[8]);
   const lg=new T.BufferGeometry();lg.setAttribute("position",new T.BufferAttribute(new Float32Array(seg.length?seg:[0,0,0,0,0,0]),3));lines=new T.LineSegments(lg,new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.09,blending:T.AdditiveBlending,depthWrite:false}));
   const E=[];const idx=new Map(NS.map(s=>[s.n.title.toLowerCase(),s]));NS.forEach(s=>linksOf(s.n.body).forEach(t=>{const o=idx.get(t.toLowerCase());if(o&&o!==s)E.push(s.pos.x,s.pos.y,s.pos.z,o.pos.x,o.pos.y,o.pos.z)}));
-  const eg=new T.BufferGeometry();eg.setAttribute("position",new T.BufferAttribute(new Float32Array(E.length?E:[0,0,0,0,0,0]),3));linkLines=new T.LineSegments(eg,new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:E.length?.22:0,blending:T.AdditiveBlending,depthWrite:false}));
+  pulses.forEach(p=>HALO.remove(p.m));pulses=[];for(let k=0;k<E.length&&pulses.length<80;k+=6){const m=spr(.38,.9);HALO.add(m);pulses.push({m,a:new T.Vector3(E[k],E[k+1],E[k+2]),b:new T.Vector3(E[k+3],E[k+4],E[k+5]),o:rn(),sp:.18+rn()*.12})}
+  const eg=new T.BufferGeometry();eg.setAttribute("position",new T.BufferAttribute(new Float32Array(E.length?E:[0,0,0,0,0,0]),3));linkLines=new T.LineSegments(eg,new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:E.length?.32:0,blending:T.AdditiveBlending,depthWrite:false}));
   if(prevE>=0&&!tm&&E.length>prevE)HOOK.chime&&HOOK.chime();if(!tm)prevE=E.length;S.add(notePts,ideaPts,lines,linkLines);GRP.forEach(g=>{g.el.innerHTML=`${esc(g.l)}<span>${g.ideas} idea${g.ideas===1?"":"s"}</span>`;g.el.hidden=!g.n});applyMatch();drawExtra()}
  function applyMatch(){if(!notePts)return;const A=notePts.geometry.attributes.alpha,B=ideaPts.geometry.attributes.alpha,own=ideaPts.userData.owner;
   NS.forEach((s,i)=>{A.array[i]=match&&!match.has(s.n.id)?.12:(s.n.id===sel?1.6:1)});own.forEach((o,j)=>{const id=NS[o]&&NS[o].n.id;B.array[j]=(match&&!match.has(id)?.08:.75)*(.7+.3*((j*7919)%10)/10)});A.needsUpdate=B.needsUpdate=true}
@@ -932,7 +976,9 @@ void main(){vec2 p=vU*8.;float r0=length(p),e=max(el,.05);vec2 dp=vec2(p.x,p.y/e
   // billboards
   occ.quaternion.copy(cam.quaternion);bh.quaternion.copy(cam.quaternion);
   V.copy(cam.position).normalize();BHU.el.value=Math.abs(V.y);BHU.fs.value=V.y>=0?1:-1;
-  if(!paused&&!reduce){arcs.forEach(a=>a.piv.rotation.y+=dt*a.sp);smoke.rotation.y+=dt*.004;dust.rotation.y+=dt*.006}
+  if(!paused&&!reduce){arcs.forEach(a=>a.piv.rotation.y+=dt*a.sp);smoke.rotation.y+=dt*.004;dust.rotation.y+=dt*.006;arms.rotation.y+=dt*.012;mw.rotation.y+=dt*.0015;GRP.forEach(g=>g.neb.children.forEach((m,i)=>m.material.rotation+=dt*(i%2?.03:-.02)));jets.children.forEach((m,i)=>m.material.opacity=.22+.07*Math.sin(tt*3.1+i))}
+  halos.forEach(h=>{const dim=match&&!match.has(h.s.n.id),on=h.s.n.id===sel;h.m.material.opacity=dim?.03:on?.6:.26+.06*Math.sin(tt*1.4+h.ph);h.m.scale.setScalar(h.base*(on?1.5:1)*(1+.06*Math.sin(tt*1.1+h.ph)))});
+  pulses.forEach(p=>{const f=((reduce?0:tt)*p.sp+p.o)%1;p.m.position.lerpVectors(p.a,p.b,f);p.m.material.opacity=Math.sin(f*3.1416)*.9*(match?.25:1)});
   if(tourL.length&&tt-tourT>5.5){tourI=(tourI+1)%tourL.length;tourT=tt;select(tourL[tourI])}
   // labels
   GRP.forEach(g=>{if(!g.n||sel){g.el.style.display="none";return}const p=place(g.el,g.pos,-46);if(p)g.el.classList.toggle("dim",!!selG&&selG!==g.k)});
@@ -942,7 +988,7 @@ void main(){vec2 p=vU*8.;float r0=length(p),e=max(el,.05);vec2 dp=vec2(p.x,p.y/e
   if(qual.cap&&now-qual.lr<qual.cap)return;qual.lr=now;
   R.render(S,cam)}
  const qual={cap:0,lr:0,level:"high"};
- function setQuality(k){const L=k==="auto"?(PHONE?"medium":"high"):k;qual.level=L;const dpr=devicePixelRatio||1;R.setPixelRatio(L==="high"?Math.min(dpr,2):L==="medium"?Math.min(dpr,1.5):1);PX.value=R.getPixelRatio();dust.geometry.setDrawRange(0,L==="high"?12000:L==="medium"?7000:3500);smoke.visible=L!=="saver";qual.cap=L==="saver"?31:0}
+ function setQuality(k){const L=k==="auto"?(PHONE?"medium":"high"):k;qual.level=L;const dpr=devicePixelRatio||1;R.setPixelRatio(L==="high"?Math.min(dpr,2):L==="medium"?Math.min(dpr,1.5):1);PX.value=R.getPixelRatio();dust.geometry.setDrawRange(0,L==="high"?12000:L==="medium"?7000:3500);arms.geometry.setDrawRange(0,L==="high"?9000:L==="medium"?6000:3000);smoke.visible=farNeb.visible=L!=="saver";mw.children[0].geometry.setDrawRange(0,L==="saver"?3000:8000);qual.cap=L==="saver"?31:0}
  let Q0="auto";try{Q0=JSON.parse(localStorage.getItem("sb-quality"))||"auto"}catch(e){}setQuality(Q0);
  // input
  let drag=null;const ptr=new Map();
@@ -967,7 +1013,7 @@ void main(){vec2 p=vU*8.;float r0=length(p),e=max(el,.05);vec2 dp=vec2(p.x,p.y/e
   constellation(tag){if(!tag){consIds=null;match=null}else{consIds=NS.filter(s=>tagsOf(s.n.body).includes(tag)).sort((a,b)=>a.n.created-b.n.created).map(s=>s.n.id);match=new Set(consIds)}drawExtra();applyMatch()},
   setTime(t){tm=t;layout()},tour,dist(){return cs.d},guide(){HOOK.guide&&HOOK.guide()},theme(){},focus(id){sel=null;match=id?new Set([id]):null;applyMatch()},
   zoom(f){idle=0;gd.d=Math.max(3,Math.min(90,gd.d*f))},reset(){sel=null;selG=null;match=null;goal.set(0,0,0);gd.th=.5;gd.ph=1.32;gd.d=30;applyMatch();HOOK.view&&HOOK.view()},pause(){paused=!paused;return paused},
-  quality(k){localStorage.setItem("sb-quality",JSON.stringify(k));setQuality(k)},qualityNow(){return qual.level},fps(){return fps.v}};
+  quality(k){localStorage.setItem("sb-quality",JSON.stringify(k));setQuality(k)},qualityNow(){return qual.level},fps(){return fps.v},disk(k){if(!DISK[k])return;DK=k;localStorage.setItem("sb-disk",JSON.stringify(k));BHU.dc.value.set(...DISK[k]);jets.children.forEach(m=>m.material.color.setRGB(...(k==="gold"?[.62,.77,1]:DISK[k])))}};
 }
 
 const STYLE=(()=>{try{return JSON.parse(localStorage.getItem("sb-style"))||"bh"}catch(e){return"bh"}})();if(STYLE!=="planets")document.body.classList.add("bh");
@@ -1618,9 +1664,10 @@ function settingsSheet(){const t=getPref("sb-toasts","all"),q=getPref("sb-qualit
  sheet("Settings",`<h3>Pop-up messages</h3>${seg("toasts",[["all","All"],["important","Important only"],["off","Off"]],t)}<p class="k">Important only keeps reminders, errors and the Undo after deleting. Tap any pop-up to close it.</p>
  <h3>Galaxy quality</h3>${seg("quality",[["auto","Auto"],["high","High"],["medium","Balanced"],["saver","Battery saver"]],q)}<p class="k">${q==="auto"?`Auto picks for your device and steps down if it stutters. Right now: ${lv}.`:"Battery saver uses fewer stars and runs at 30 frames a second."}</p>
  <h3>Galaxy style</h3>${seg("style",[["bh","Black hole"],["planets","Planets (classic)"]],getPref("sb-style","bh"))}<p class="k">Changing the style reloads the page.</p>
+ ${GX.disk?`<h3>Black hole glow</h3>${seg("disk",[["gold","Gold"],["ice","Ice blue"],["rose","Rose"],["white","White"]],getPref("sb-disk","gold"))}`:""}
  <h3>Your name</h3><input id="setname" value="${esc(getPref("sb-name",""))}" placeholder="Used in the greeting" autocomplete="given-name" aria-label="Your name" style="width:100%;min-height:42px;padding:0 12px;border:1px solid var(--line2);border-radius:10px;background:var(--s2)">
  <h3>Look and sound</h3><div class="row"><button type="button" id="setth">Theme…</button><button type="button" id="setsnd">${SND.on?"Turn sound off":"Turn sound on"}</button></div>`);
- $("#shb").onclick=e=>{const a=e.target.closest("[data-toasts]"),b=e.target.closest("[data-quality]"),st=e.target.closest("[data-style]");if(st){localStorage.setItem("sb-style",JSON.stringify(st.dataset.style));location.reload();return}
+ $("#shb").onclick=e=>{const a=e.target.closest("[data-toasts]"),b=e.target.closest("[data-quality]"),st=e.target.closest("[data-style]"),dk=e.target.closest("[data-disk]");if(dk){GX.disk(dk.dataset.disk);settingsSheet();return}if(st){localStorage.setItem("sb-style",JSON.stringify(st.dataset.style));location.reload();return}
   if(a){localStorage.setItem("sb-toasts",JSON.stringify(a.dataset.toasts));settingsSheet()}
   else if(b){GX.quality(b.dataset.quality);settingsSheet()}
   else if(e.target.id==="setth")themeSheet();else if(e.target.id==="setsnd"){$("#gsnd").click();settingsSheet()}}}
@@ -1640,6 +1687,7 @@ if(GX.bh){
  const linkCount=n=>linksOf(n.body).filter(t=>byTitle(t)).length;
  const degree=()=>{const d={};for(const n of all())for(const t of linksOf(n.body)){const o=byTitle(t);if(o&&o.id!==n.id){d[o.id]=(d[o.id]||0)+1;d[n.id]=(d[n.id]||0)+1}}return d};
  const nm=()=>getPref("sb-name","");
+ const GCS={inbox:"#ff73d9",project:"#59d9ff",area:"#ffc25c",resource:"#ad85ff",archive:"#9fa3c0"};
  const span=ms=>{const h=ms/36e5;return h<1?"less than an hour ago":h<24?Math.round(h)+(Math.round(h)===1?" hour ago":" hours ago"):Math.round(h/24)+(Math.round(h/24)===1?" day ago":" days ago")};
  const openTasks=()=>all().reduce((a,n)=>a+(String(n.body).match(/^\s*-\s\[ \]/gm)||[]).length,0);
  function summary(){const ns=all();if(!ns.length)return"Your galaxy is empty. Write your first page and it becomes a cluster of stars around the black hole. Every line you write is an idea, and every [[link]] draws a line between pages.";
@@ -1654,7 +1702,8 @@ if(GX.bh){
  function top(first){$("#bhhi").textContent=`Happy ${wk}${nm()?", "+nm():""}.`;$("#bhname").textContent=nm()?nm()+"'s galaxy":"Your galaxy";
   $("#bhsince").textContent=lastV?`Since you were last here · ${span(NOW-lastV)}`:"Welcome · your first visit";
   if(first)type($("#bhsum"),summary());else{clearInterval(tw);$("#bhsum").textContent=summary()}
-  $("#bhrec").innerHTML=all().sort((a,b)=>b.updated-a.updated).slice(0,4).map(n=>`<li data-id="${n.id}"><time>${ago(n.updated)}</time><span>${esc(n.title)}</span></li>`).join("")}
+  $("#bhrec").innerHTML=all().sort((a,b)=>b.updated-a.updated).slice(0,4).map(n=>`<li data-id="${n.id}"><time>${ago(n.updated)}</time><i style="--c:${GCS[n.type]||"#ddd"}"></i><span>${esc(n.title)}</span></li>`).join("");
+  {const ns=all(),ideas=ns.reduce((a,n)=>a+ideasOf(n),0),links=ns.reduce((a,n)=>a+linkCount(n),0);$("#bhstats").innerHTML=`<span><i style="--c:#ff8a3d"></i><b>${ns.length}</b> pages</span><span><i style="--c:#3ddc84"></i><b>${ideas}</b> ideas</span><span><i style="--c:#4aa8ff"></i><b>${links}</b> links</span><span><i style="--c:#a77bff"></i><b>${openTasks()}</b> tasks</span>`}}
  $("#bhrec").onclick=e=>{const li=e.target.closest("li");if(li)GX.select(li.dataset.id)};
  setInterval(()=>{if(document.body.dataset.page==="galaxy")$("#bhfps").textContent=Math.round(GX.fps()||0)+" fps"},1000);
  /* back button */
@@ -1671,13 +1720,13 @@ if(GX.bh){
  const P=$("#bhpanel");
  function pagesPanel(focusNew){P.classList.add("on");$("#bhpt").textContent="Pages";$("#bhpback").hidden=true;
   const ns=all();$("#bhpb").innerHTML=`<form id="bhnew"><input id="bhnewi" placeholder="New page title, then Enter" aria-label="New page title" autocomplete="off"></form><input id="bhpq" placeholder="Filter pages" aria-label="Filter pages" autocomplete="off">`+
-   TYPES.map(([k,l])=>{const g=ns.filter(n=>n.type===k).sort((a,b)=>b.updated-a.updated);return g.length?`<div class="grp"><span>${l}</span><span>${g.length}</span></div>`+g.map(n=>`<button type="button" class="pg" data-id="${n.id}" data-s="${esc((n.title+" "+n.body).toLowerCase().slice(0,2000))}"><i></i>${esc(n.title)}<small>${ago(n.updated)}</small></button>`).join(""):""}).join("")+(ns.length?"":`<p style="color:#77777f">No pages yet. Type a title above to start one.</p>`);
+   TYPES.map(([k,l])=>{const g=ns.filter(n=>n.type===k).sort((a,b)=>b.updated-a.updated);return g.length?`<div class="grp"><span>${l}</span><span>${g.length}</span></div>`+g.map(n=>`<button type="button" class="pg" style="--c:${GCS[n.type]}" data-id="${n.id}" data-s="${esc((n.title+" "+n.body).toLowerCase().slice(0,2000))}"><i></i>${esc(n.title)}<small>${ago(n.updated)}</small></button>`).join(""):""}).join("")+(ns.length?"":`<p style="color:#77777f">No pages yet. Type a title above to start one.</p>`);
   $("#bhnew").onsubmit=e=>{e.preventDefault();const v=$("#bhnewi").value.trim();if(!v)return;const n=create(v.slice(0,80));GX.select(n.id);showPage(n.id)};
   $("#bhpq").oninput=e=>{const q=e.target.value.toLowerCase().trim();$("#bhpb").querySelectorAll(".pg").forEach(b=>b.hidden=q&&!b.dataset.s.includes(q))};
   if(focusNew)setTimeout(()=>$("#bhnewi").focus(),40)}
  function showPage(id){const n=notes.get(id);if(!n)return pagesPanel();P.classList.add("on");$("#bhpt").textContent=ONE[n.type]||"Page";$("#bhpback").hidden=false;
   const d=degree()[id]||0,back=all().filter(o=>o.id!==id&&linksOf(o.body).some(t=>t.toLowerCase()===n.title.toLowerCase()));
-  $("#bhpb").innerHTML=`<h2 class="t">${esc(n.title)}</h2><div class="meta">${ideasOf(n)} idea${ideasOf(n)===1?"":"s"} · ${d} link${d===1?"":"s"} · updated ${ago(n.updated)}</div><div class="doc">${md(n.body)||'<p style="color:#77777f">This page is empty.</p>'}</div>`+
+  $("#bhpb").innerHTML=`<h2 class="t" style="--gc:${GCS[n.type]||"#fff"}">${esc(n.title)}</h2><div class="meta">${ideasOf(n)} idea${ideasOf(n)===1?"":"s"} · ${d} link${d===1?"":"s"} · updated ${ago(n.updated)}</div><div class="doc">${md(n.body)||'<p style="color:#77777f">This page is empty.</p>'}</div>`+
    (()=>{const out=linksOf(n.body).map(byTitle).filter(o=>o&&o.id!==id);const tk=(n.body.match(/^\s*[-*]\s\[[ xX]\]/gm)||[]),dn=tk.filter(x=>/\[[xX]\]/.test(x)).length;return(tk.length?`<div class="meta">${dn} of ${tk.length} tasks done</div>`:"")+(out.length?`<div class="grp"><span>Links to</span><span>${out.length}</span></div><div class="chips2">${out.map(o=>`<button type="button" class="pg2" data-id2="${o.id}">${esc(o.title)}</button>`).join("")}</div>`:"")})()+(back.length?`<div class="grp"><span>Linked from</span><span>${back.length}</span></div>`+back.map(o=>`<button type="button" class="pg" data-id="${o.id}"><i></i>${esc(o.title)}</button>`).join(""):"")+
    `<div class="acts"><button type="button" class="pri" data-ed="${n.id}">Edit page</button><button type="button" data-fly="${n.id}">Fly to it</button>${HOOK.canSay?`<button type="button" data-say="${n.id}">Read aloud</button>`:""}</div>`;
   P.dataset.id=id;$("#bhpb").scrollTop=0;typeof hydrate==="function"&&hydrate($("#bhpb"))}
